@@ -1,12 +1,12 @@
 # Severity
 
-Give an honest rating backed by the evidence, and always **explain** it. Provide both a CVSS v3.1 and a CVSS v4.0 vector with scores, a short rationale per base metric, and one line on the overall rating. If the program sets its own severity scheme or scope, that overrides CVSS.
+Give an honest rating backed by the evidence, and always **explain** it. Provide both a CVSS v3.1 and a CVSS v4.0 vector with qualitative ratings (no numeric score), a short rationale per base metric, and one line on the overall rating. If the program sets its own severity scheme or scope, that overrides CVSS. Severity is a suggestion, so always end the severity text with this fixed sentence: "The severity will be revised by a triager, and the company has the final say."
 
 ## Score the highest impact the evidence supports, then flag caveats
 
-Default to the **maximum impact the PoC actually demonstrates**, because Intigriti's PoC-based scoring considers the greatest demonstrated impact (Triage Standards §1.1). Do **not** pre-apply downgrades (multi-tenant rulings, AC complexity, §6 rulings) into the score. Score the high case, then add a short **"a triager may score this lower if…"** caveat naming the factor and citing the clause, so the researcher knows the risk without under-selling the finding. This is the opposite of scoring conservatively and saying "may need upgrading."
+Default to the **maximum impact the PoC actually demonstrates**, because Intigriti's PoC-based scoring considers the greatest demonstrated impact (Triage Standards §1.1). Do **not** pre-apply downgrades (multi-tenant rulings, AC complexity, §6 rulings) into the score. Score the high case, then add a short **"a triager may score this lower if…"** caveat naming the factor and citing the clause when one applies (otherwise write "triage or program team's discretion", with no §), so the researcher knows the risk without under-selling the finding. This is the opposite of scoring conservatively and saying "may need upgrading."
 
-Example: for an access-control bypass returning private data, score Confidentiality **High**, then note: *"if the response only exposes data already public, a triager may drop Confidentiality to Low per §3.1.6."* Never invent impact beyond the evidence (rule 3). "Highest supported by evidence" is not "speculative."
+Example: for an access-control bypass returning private data, score Confidentiality **High**, then note: *"if the bypass only reaches limited data and does not span a whole tenant, a triager may drop Confidentiality to Low per §3.1.6 (Multi-tenant systems)."* When no clause applies, write: *"a triager may score this lower at the triage or program team's discretion."* Never invent impact beyond the evidence (rule 3). "Highest supported by evidence" is not "speculative."
 
 ## Metric conventions (apply these automatically)
 
@@ -25,9 +25,13 @@ These resolve the metrics researchers most often get wrong. They follow the CVSS
 ## Do not hand-compute the number
 Output the **vector and the qualitative rating**; the exact numeric score comes from the official FIRST calculator (the researcher pastes the vector in). Hand-calculating, especially for v4.0's lookup-table scoring, is error-prone, so don't print a fabricated number.
 
-## Always cite the clause you rely on
+## Cite a clause only when it says what you claim
 
-Whenever you state something as an Intigriti standard or ruling (a multi-tenant scoring rule, a pre-set severity, the PoC requirement), **cite the specific clause**: its section number and name plus the link, e.g. "Triage Standards §6.1 (Open redirect), https://kb.intigriti.com/en/articles/10335710-intigriti-triage-standards". Never assert a policy claim without the reference, so the researcher can verify it. (The page has no per-heading anchors, so cite the section number; don't invent anchor fragments.) Relevant sections: §1.1 PoC-based scoring, §1.2 vulnerability-type scoring, §3.1.6 Confidentiality / §3.1.7 Integrity (multi-tenant notes), §6 Rulings and exceptions.
+Whenever you state something as an Intigriti standard or ruling (a multi-tenant scoring rule, a pre-set severity, the PoC requirement), **cite the specific clause**: its section number and name plus the link, e.g. "Triage Standards §6.1 (Open redirect), https://kb.intigriti.com/en/articles/10335710-intigriti-triage-standards". Never assert a policy claim without a clause that supports it, so the researcher can verify it. If no clause says what you claim, write "triage or program team's discretion" and leave out the §. Do not attach a section to a claim it does not describe (for example Self-XSS, whether a role is a barrier for PR, whether deleted data is recoverable, or endpoint versus server risk). (The page has no per-heading anchors, so cite the section number; don't invent anchor fragments.) Relevant sections and what each one says:
+- **§1.1 PoC-based scoring**: severity follows the greatest impact the PoC demonstrates, and the PoC is the simplest demonstration of exploitability and impact.
+- **§1.2 Vulnerability-type scoring**: a program owner may score by vulnerability type instead, judging the immediate effect and ignoring later escalation and mitigating factors.
+- **§3.1.6 Confidentiality / §3.1.7 Integrity (Multi-tenant systems)**: a partial access-control bypass is usually Low confidentiality / integrity, unless the impact spans a whole tenant or the data is a significant risk to the core business.
+- **§6 Rulings and exceptions**: pre-set default severities for specific vulnerability types (see the table below).
 
 ## How to present it
 
@@ -52,7 +56,7 @@ Whenever you state something as an Intigriti standard or ruling (a multi-tenant 
 | Subsequent Integrity | — | SI | v4.0 only |
 | Subsequent Availability | — | SA | v4.0 only |
 
-<One sentence on the overall rating, then any "a triager may score lower if… (§clause)" caveats.>
+<One sentence on the overall rating, then any "a triager may score lower if…" caveats (with a § only when the clause supports the claim, otherwise "triage or program team's discretion"). Finish with: The severity will be revised by a triager, and the company has the final say.>
 ```
 
 Always include the three Subsequent-System rows (SC/SI/SA); they are v4.0-only, so mark the v3.1 column `—`. Likewise Scope is v3.1-only and Attack Requirements v4.0-only.

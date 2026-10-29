@@ -25,10 +25,10 @@ Run this on every report you draft or review. Report problems most important fir
 - [ ] Requirements section appears only for a prerequisite that is not self-explanatory; omitted for things anyone has (an account anyone can create, a normal working web browser, an internet connection); never previews the attack chain or caveats
 - [ ] Navigation path given for features deep in the app
 - [ ] No unnecessary steps, filler or verbose logs
-- [ ] Severity scored at the highest impact the evidence supports, with "may score lower if… (§clause)" caveats; both CVSS v3.1 and v4.0 vectors given; rationale table includes SC/SI/SA (— for v3.1); vector + rating only, no hand-computed number
+- [ ] Severity scored at the highest impact the evidence supports, with "may score lower if…" caveats; both CVSS v3.1 and v4.0 vectors given; rationale table includes SC/SI/SA (— for v3.1); vector + rating only, no hand-computed number; ends with "The severity will be revised by a triager, and the company has the final say."
 - [ ] PR set by account model (PR:N self-signup / PR:L invite-only tenant / PR:H full admin); AC:H for unguessable value with no shown source (v4.0 AT:P), AC:L if predictable
 - [ ] Severity reasoning is under the Severity block only, not in Impact
-- [ ] Every Intigriti standard/ruling claim cites its clause (section number + name + link)
+- [ ] A clause is cited (section number + name + link) only when it says what the report claims; otherwise the text says "triage or program team's discretion" with no §
 - [ ] No disclosure content anywhere (no timeline, no "responsible disclosure" section, nothing proposing/scheduling disclosure)
 - [ ] No filler notes (nothing stating the absence of something irrelevant); non-applicable sections omitted
 - [ ] Output follows the submission-form order; vulnerability type is an exact label from cwe-types.md
@@ -43,6 +43,7 @@ Run this on every report you draft or review. Report problems most important fir
 - [ ] Each field is its own code block; PoC/description uses a four-backtick fence; severity rationale + clause also folded into Impact
 - [ ] Recommended solution is 1–2 sentences; researcher reminded about mandatory submission questions
 - [ ] Screenshots referenced in the steps are listed in attachments
+- [ ] No steps, accounts, roles or screenshots the hunter did not mention; open questions are listed under Before you submit
 - [ ] Script dependencies are minimal and from official sources
 - [ ] Prose is in Simplified Technical English (ASD-STE100): short active sentences, one idea each, simple tenses; requests/payloads/vectors/labels left verbatim
 - [ ] No em-dashes or en-dashes (`—`/`–`) anywhere in the prose; long/multi-clause sentences split

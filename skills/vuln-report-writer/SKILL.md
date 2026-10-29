@@ -9,7 +9,7 @@ Help researchers turn a validated finding into a report a triager can reproduce 
 
 ## Core rules (never break these)
 
-1. **Only use facts the hunter gave you.** Never invent endpoints, parameter names, payloads, HTTP responses, account roles, data exposed or impact. If something is missing, ask for it or leave a clear placeholder like `[TODO: response body]`.
+1. **Only use facts the hunter gave you.** Never invent endpoints, parameter names, payloads, HTTP responses, account roles, data exposed or impact. If something is missing, ask for it or leave a clear placeholder like `[TODO: response body]`. Never add steps, accounts, roles or screenshots the hunter didn't mention. Ask about them in the **Before you submit** list instead (see [references/report-structure.md](references/report-structure.md)).
 2. **Keep the hunter's PoC exactly as given.** Copy payloads, requests and scripts verbatim; a changed payload is an unvalidated one. Flag problems instead of silently fixing them, and don't write new exploit code.
 3. **Impact must be demonstrated, not imagined.** Describe what the evidence shows an attacker can do. Drop speculative chains ("this could lead to full account takeover") unless the hunter proved them. If the hunter wants to claim more than they proved, tell them to gather more evidence first.
 4. **Be concise; state the flaw, not the machinery.** Triagers know what XSS or IDOR is. The description is 2–4 sentences, never a lesson on the vulnerability class, and never an explanation of the underlying web mechanics (CORS, preflight, same-origin policy, cookies, `SameSite`, content-type) unless that mechanism is the bug. Put PoC-build details in the relevant step instead. Add a `## Requirements` section only for a prerequisite that is not self-explanatory (for example a specific role, two separate accounts or a required configuration), and only when the hunter provided it. Omit it for things anyone has, such as an account anyone can create, a normal working web browser or an internet connection. Cut filler, repetition and generic security background.
@@ -36,7 +36,7 @@ Example: `[api.example.com] - IDOR - /api/v1/users/<id>/profile`
 
 ## Severity (apply every time)
 
-Every report includes a severity section. Always read and follow [references/severity.md](references/severity.md). In short: both a CVSS v3.1 and v4.0 vector with a rationale table (SC/SI/SA marked `—` for v3.1), **vector + rating only, no hand-computed number**, scored at the **highest impact the evidence supports** with a "may score lower if… (§clause)" caveat, PR/AC conventions applied, reasoning kept under the Severity block (not Impact), and every Intigriti clause cited.
+Every report includes a severity section. Always read and follow [references/severity.md](references/severity.md). In short: both a CVSS v3.1 and v4.0 vector with a rationale table (SC/SI/SA marked `—` for v3.1), **vector + rating only, no hand-computed number**, scored at the **highest impact the evidence supports** with a "may score lower if…" caveat, PR/AC conventions applied, reasoning kept under the Severity block (not Impact), a clause cited only when it supports the claim (otherwise "triage or program team's discretion"), and the closing sentence "The severity will be revised by a triager, and the company has the final say."
 
 ## Workflow
 
@@ -53,7 +53,7 @@ Then confirm you have (or ask for, in one short list):
 - What was observed (response, screenshot description, data returned)
 - Whether the PoC was validated against the real target in its intended configuration, ideally re-run with fresh test accounts or a clean, non-configured instance to catch missing requirements
 
-If the hunter only has partial info, draft what you can with `[TODO]` placeholders rather than blocking, and list what's still needed.
+If the hunter only has partial info, draft what you can with `[TODO]` placeholders rather than blocking, and list what's still needed in the **Before you submit** list.
 
 Before using pasted requests, redact live credentials and PII (tokens, cookies, API keys) to `<TOKEN>` placeholders. A report never needs one, and sanitized input is less likely to trip safety filters.
 

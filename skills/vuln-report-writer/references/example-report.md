@@ -40,7 +40,7 @@ CWE-639 Insecure Direct Object Reference (Broken Access Control)
 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N                    → High
 CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N → High
 ```
-Paste each vector into the FIRST calculator for the exact score. Reasoning (reference): PR:N because accounts are open self-signup; AC:L because invoice IDs are sequential and predictable; Confidentiality High because the PoC returns full cross-tenant invoice data (the maximum demonstrated). A triager may score Confidentiality Low if the exposed fields turn out to be non-sensitive or already public, per Triage Standards §3.1.6 (multi-tenant partial access-control bypass). Source: https://kb.intigriti.com/en/articles/10335710-intigriti-triage-standards
+Paste each vector into the FIRST calculator for the exact score. Reasoning (reference): PR:N because accounts are open self-signup; AC:L because invoice IDs are sequential and predictable; Confidentiality High because the PoC returns full cross-tenant invoice data (the maximum demonstrated). A triager may score Confidentiality Low if the bypass only reaches limited data and does not span a whole tenant, per Triage Standards §3.1.6 (Multi-tenant systems), https://kb.intigriti.com/en/articles/10335710-intigriti-triage-standards. The severity will be revised by a triager, and the company has the final say.
 
 **6.1 Attachments** (upload each; referenced in the PoC)
 - screenshot-1.png: Victim's invoice list showing ID 48213

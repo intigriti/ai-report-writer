@@ -36,9 +36,9 @@ Produce the blocks in this order:
 CVSS:3.1/<vector>   → <rating>
 CVSS:4.0/<vector>   → <rating>
 ```
-Score the **highest impact the evidence supports** and apply the PR/AC conventions in [severity.md](severity.md); give the vector and rating, not a hand-computed number. Under the block, as plain reference text (for the researcher, not a field): the per-metric reasoning, any triage-standards clause, and any "a triager may score lower if… (§clause)" caveat. This reasoning stays here only. Do **not** repeat it in the Impact field.
+Score the **highest impact the evidence supports** and apply the PR/AC conventions in [severity.md](severity.md); give the vector and rating, not a hand-computed number. Under the block, as plain reference text (for the researcher, not a field): the per-metric reasoning, any triage-standards clause, and any "a triager may score lower if…" caveat (with a clause only when it supports the claim, otherwise "triage or program team's discretion" with no §). End this text with the fixed sentence: "The severity will be revised by a triager, and the company has the final say." This reasoning stays here only. Do **not** repeat it in the Impact field.
 
-**6.1 Attachments**: uploaded on the form, not pasted. List them as a checklist so the researcher attaches each and references them in the PoC field:
+**6.1 Attachments**: uploaded on the form, not pasted. List only the evidence the hunter mentioned or provided, as a checklist so the researcher attaches each and references them in the PoC field. Never add a screenshot the hunter didn't mention; ask about missing evidence in **Before you submit**:
 - <screenshot-1.png: what it shows>
 
 **6.2 Proof of Concept / description** (four-backtick fence; the field is a Markdown editor, so format the content with Markdown, using `##` headings, lists and code fences):
@@ -91,6 +91,8 @@ The "fires on page load", "returns another user's data" type sentence belongs in
 
 The AI-disclosure line is the **first sentence of the PoC/description block**, not a footer, so it lands inside a submitted field. Also save the whole thing as the `.md` file (above) for researchers who prefer a file.
 
+**8. Before you submit**: not a form field and not a paste target. After all fields, add a short list, outside the code blocks, of what the researcher must still resolve: every `[TODO]` left in the report, questions about any step, account, role or screenshot the hunter did not mention but the finding seems to need, and any concern that could get the report closed (see "Also flag early" in SKILL.md). Ask. Never write unmentioned steps, accounts, roles or screenshots into the report as if they happened. Omit the list when nothing is open.
+
 ## Field rules
 
 ### 1. Title
@@ -108,7 +110,7 @@ Flavor-specific. Derive it from the PoC and follow the module: [web.md](web.md) 
 Choose the type from [cwe-types.md](cwe-types.md). Those are the only labels Intigriti's form accepts. Output the label **exactly**, including its `(Category)`, and use Intigriti's wording (CWE-639 is "Insecure Direct Object Reference" here). Prefer the category matching the finding and the program's Type grouping; the same CWE may appear under several categories. If two fit, name the best and mention the alternative.
 
 ### 5. Severity
-Both CVSS v3.1 and v4.0 vectors with scores and a short rationale (see [severity.md](severity.md)). Whenever you invoke an Intigriti standard or ruling, cite the specific clause.
+Both CVSS v3.1 and v4.0 vectors with qualitative ratings (no numeric score) and a short rationale (see [severity.md](severity.md)). Cite a clause only when it says what you claim; otherwise write "triage or program team's discretion" with no §. End the severity text with the fixed closing sentence given under field 5.
 
 ### 6.2 Proof of Concept / description
 The form merges description and PoC into one field, so put them together here: description, then (only if needed) requirements, then numbered steps.
@@ -128,4 +130,4 @@ Short and specific: what an attacker can demonstrably do, based on the evidence.
 Optional in the form; keep to 1–2 sentences max.
 
 ### Attachments
-Everything uploaded to the platform: PoC scripts, every screenshot referenced in the steps, video where applicable, raw requests. Never third-party hosts (see [code-of-conduct.md](code-of-conduct.md)).
+Only evidence the hunter mentioned or provided: PoC scripts, screenshots referenced in the steps, video, raw requests. Never add an attachment the hunter did not mention; ask about it in **Before you submit**. Never third-party hosts (see [code-of-conduct.md](code-of-conduct.md)).

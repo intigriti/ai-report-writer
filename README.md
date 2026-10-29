@@ -79,3 +79,12 @@ Just describe your finding. The skill activates automatically:
 A report is composed from the shared skeleton + one flavor (`web.md` or `product.md`) + `severity.md`.
 
 To update the guidance, edit the files in `skills/vuln-report-writer/` and bump `version` in both `plugin.json` files.
+
+
+## Contributors
+
+Special thanks to the following awesome people for taking part of this project! 💙
+
+* [G0053](https://www.linkedin.com/in/goossensstefan/)
+
+You can become a contributor by directly taking part of this project. Open a GitHub issue or create a new Pull Request to get started!
