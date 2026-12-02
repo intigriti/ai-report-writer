@@ -61,4 +61,11 @@ Special thanks to the following awesome people for taking part of this project! 
 
 * [Stefan Goossens (G0053)](https://www.linkedin.com/in/goossensstefan/)
 
-You can become a contributor by directly taking part of this project. Open a GitHub issue or create a new Pull Request to get started!
+You can become a contributor by directly taking part of this project. Please see the [Contributing guideline](docs/CONTRIBUTING.md) on how to contribute and further improve Intigriti AI Report Writer!
+
+> [!WARNING]
+> Security bugs should be reported via our [Vulnerability Disclosure Program (VDP)](https://app.intigriti.com/vdp). See [SECURITY.md](docs/SECURITY.md) for more details.
+
+# License
+
+This project is licensed and available under the [MIT License](LICENSE.md)
