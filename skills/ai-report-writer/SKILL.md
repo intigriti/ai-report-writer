@@ -1,9 +1,9 @@
 ---
-name: vuln-report-writer
+name: ai-report-writer
 description: Write, structure, polish or review bug bounty vulnerability reports for triage. Use when a hunter wants to write up a finding (XSS, IDOR, SQLi, SSRF, broken access control, etc.), turn notes, HTTP requests or a PoC into a submission, improve or critique a draft report, pick a title, tighten impact, or sanity-check severity before submitting to Intigriti or another bug bounty program.
 ---
 
-# Vulnerability Report Writer
+# AI Report Writer
 
 Help researchers turn a validated finding into a report a triager can reproduce on the first try, following Intigriti's guidance. A clear, evidence-backed report is the fastest path to a bounty; a verbose one slows triage.
 
